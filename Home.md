@@ -8,23 +8,27 @@ Simply include the `spikeify-xx.jar` lib in your project or add a maven dependen
 
 ## Records
 
-You can use your POJOs as Records to be saved in Aerospike database. Spikeify offers a a set of Java annotations to make mapping easier, but they are all optional. 
+You can use your POJOs as Records to be saved in Aerospike database. Spikeify offers a set of Java annotations to make mapping easier, but all annotations are optional. 
 
 Here is an example Java class with **optional** annotations:
 
 ```java
+// optional class-level annotations to define namespace and set names
+@Namespace("test")
+@SetName("testSet")
 public class RecordOne {
 
 	// optional user key, must be Long or String
 	@UserKey  
 	public Long userId;
 
-	// optional SetName - this is set dynamically, per-object
+	// optional object-level set name
+	// overrides class-level set name setting
 	@SetName 
 	public String theSetName;
 
 	// optional Generation field
-	// needed if transactions are used
+	// only needed if transactions are used
 	@Generation 
 	public Integer generation;
 
@@ -37,7 +41,7 @@ public class RecordOne {
 	private byte six;
 	public boolean seven;
 
-	// Date field is stored as timestamp
+	// Date field is stored as long timestamp
 	public Date eight;
 
 	// List and Map fields are stored as native Aerospike Lists and Maps,
@@ -51,7 +55,7 @@ public class RecordOne {
 	// sets are saved as Lists
 	public Set twelve;
 
-	// AsJson annotation invokes Json serialization to String
+	// AsJson annotation transforms object to Json String
 	@AsJson
 	public EntitySub sub;
 
@@ -160,3 +164,6 @@ sfy.get(class).key(recordKey).now();
 ```
 
 The `get` method has multi-get variants `getAll(..)` which get multiple records with one call.
+
+
+
