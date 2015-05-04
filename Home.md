@@ -10,25 +10,25 @@ Simply include the `spikeify-xx.jar` lib in your project or add a maven dependen
 
 You can use your POJOs as Records to be saved in Aerospike database. Spikeify offers a a set of Java annotations to make mapping easier, but they are all optional. 
 
-Here is an example Java class with optional annotations:
+Here is an example Java class with **optional** annotations:
 
-```
+```java
 public class RecordOne {
 
-        // optional user key, must be Long or String
+	// optional user key, must be Long or String
 	@UserKey  
 	public Long userId;
 
-        // optional SetName - this is set dynamically, per-object
+	// optional SetName - this is set dynamically, per-object
 	@SetName 
 	public String theSetName;
 
-        // optional Generation field
-        // needed if transactions are used
+	// optional Generation field
+	// needed if transactions are used
 	@Generation 
 	public Integer generation;
 
-        // multiple public or private fields
+	// multiple public or private fields
 	public int one;
 	public String two;
 	public double three;
@@ -36,25 +36,27 @@ public class RecordOne {
 	private short five;
 	private byte six;
 	public boolean seven;
-        // Date field is stored as timestamp
+
+	// Date field is stored as timestamp
 	public Date eight;
 
-        // List and Map fields are stored as native Aerospike Lists and Maps,
-        // which can be indexed and queried
+	// List and Map fields are stored as native Aerospike Lists and Maps,
+	// which can be indexed and queried
 	public List nine;
 	public Map ten;
 
-        // Enums are saved as Strings
+	// Enums are saved as Strings
 	public EntityEnum eleven;
-        // sets are saved as Lists
+
+	// sets are saved as Lists
 	public Set twelve;
 
-        // AsJson annotation invokes Json serialization to String
+	// AsJson annotation invokes Json serialization to String
 	@AsJson
 	public EntitySub sub;
 
-        // AnyProperty annotation tells Spikeify to map all unmapped bins to this field
-        // field must be of type Map<String, Object>
+	// AnyProperty annotation tells Spikeify to map all unmapped bins to this field
+	// field must be of type Map<String, Object>
 	@AnyProperty
 	public Map<String, Object> unmapped = new HashMap<>();
 
@@ -80,5 +82,81 @@ public class RecordOne {
 	public void setSix(byte six) {
 		this.six = six;
 	}
-
 ```
+
+Please note:
+
+ - Spikeify saves the internal state of the Java object, i.e. is saves values of all public or private fields. Getters/setters are not used. 
+ - When loading data classes are instantiated via a default no-arg constructor.
+- All annotations are **optional**
+
+## Basic operations
+
+All database operations are represented as methods on `Spikeify` instance. 
+
+### Getting `Spikeify` instance
+
+To get a `Spikeify` instance use method on `SpikeifyService`. Instances of `Spikeify` are thread-safe. If you use one database server, then the preferred way is to use a global config:
+
+```java
+SpikeifyService.globalConfig("defaultNamespace", port, hostnames);
+Spikeify sfy = SpikeifyService.sfy();
+```
+
+Alternatively you can use `instance("defaultNamespace", port, hostnames)` which always returns a new instance.
+
+### Creating records
+
+The simplest way to create a record by persisting a POJO is to use `create()`  method which returns a command chain:
+
+```java
+sfy.create("exampleEntityKey", object).now();
+````
+
+The `.now()` executes command synchronously, blocking until result is returned. In this case the namespace used was a default namespace provided in global config. The set name used was the simple name of the object's class.
+
+To explicitly set namespace and set name, use methods provided on Key:
+
+````java
+Key key = new Key (namespace, setname, userKey);
+sfy.create(key, object).now();
+```
+
+or alternatively use methods on command chain:
+
+````java
+sfy.create(userKey, object).namespace(namespace).set(setname).now();
+```
+
+If your POJO has optional annotations on the fields, as shown above, then you can simply do:
+
+````java
+sfy.create(objectWithAnnotations).now();
+```
+
+NOTE: `create()` will throw an exception if record with given key already exists.
+
+The `create` method has multi-create variant `createAll(..)` which creates multiple records with one call.
+
+### Updating records
+
+Updating records is almost identical to creating records, the difference being that if the record does exist it will be updated instead of created.
+
+````java
+sfy.update(objectWithAnnotations).now();
+```
+
+The update process normally only updates bins that were changed. This is achieved by consulting an internal thread-local cache. This cache is however only effective if the record being updated was beforehand loaded through Spikeify in the same thread. e.g. a load-change-update pattern is employed.
+If before update, the record was not loaded, then the cache will not be effective. The result will be that all bins within a record will be updated, whether their values changed or not. This results in a slightly less-optimal update call to the database.
+
+The `update` method has multi-update variants `updateAll(..)` which update multiple records with one call.
+
+### Loading records
+
+Loading record is performed via the `get(..)` method:
+
+```java
+sfy.get(class).key(recordKey).now();
+```
+
+The `get` method has multi-get variants `getAll(..)` which get multiple records with one call.
