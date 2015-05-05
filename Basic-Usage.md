@@ -132,7 +132,7 @@ or alternatively use methods on command chain:
 sfy.create(userKey, object).namespace(namespace).set(setname).now();
 ```
 
-If your POJO has optional annotations on the fields, as shown above, then you can simply do:
+If your POJO has `@UserKey` annotation present on a fields, as shown in example above, then you can simply do:
 
 ````java
 sfy.create(objectWithAnnotations).now();
