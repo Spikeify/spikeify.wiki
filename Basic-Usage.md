@@ -86,6 +86,7 @@ public class MyEntity {
 	public void setSix(byte six) {
 		this.six = six;
 	}
+}
 ```
 
 Please note:
