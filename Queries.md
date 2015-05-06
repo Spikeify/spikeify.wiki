@@ -27,9 +27,13 @@ client.dropIndex(new Policy(), namespace, setName, indexName);
 After a secondary index is created, you can query on it:
 
 ```java
-ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class).indexName(indexName).set(setName).setFilters(Filter.equal("two", "content")).now();
+ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
+                                    .indexName(indexName)
+                                    .setName(setName)
+                                    .setFilters(Filter.equal(fieldName, searchedValue))
+                                    .now();
 
-// ResultSet implements iterable
+// ResultSet implements Iterable
 for (MyEntity myEntity : resultSet){
   // do something with myEntity
 }
