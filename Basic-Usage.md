@@ -16,14 +16,14 @@ Here is an example Java class with **optional** annotations:
 // optional class-level annotations to define namespace and set names
 @Namespace("test")
 @SetName("testSet")
-public class RecordOne {
+public class MyEntity {
 
 	// optional user key, must be Long or String
 	@UserKey  
 	public Long userId;
 
 	// optional object-level set name
-	// overrides class-level set name setting
+	// overrides class-level setting
 	@SetName 
 	public String theSetName;
 
@@ -114,7 +114,7 @@ Alternatively you can use `instance("defaultNamespace", port, hostnames)` which 
 The simplest way to create a record by persisting a POJO is to use `create()`  method which returns a command chain:
 
 ```java
-sfy.create("exampleEntityKey", object).now();
+Key key = sfy.create("exampleUserKey", object).now();
 ````
 
 The `.now()` executes command synchronously, blocking until result is returned. In this case the namespace used was a default namespace provided in global config. The set name used was the simple name of the object's class.
@@ -129,13 +129,13 @@ sfy.create(key, object).now();
 or alternatively use methods on command chain:
 
 ````java
-sfy.create(userKey, object).namespace(namespace).set(setname).now();
+Key key = sfy.create(userKey, object).namespace(namespace).setName(setname).now();
 ```
 
 If your POJO has `@UserKey` annotation present on a fields, as shown in example above, then you can simply do:
 
 ````java
-sfy.create(objectWithAnnotations).now();
+Key key = sfy.create(objectWithAnnotations).now();
 ```
 
 NOTE: `create()` will throw an exception if record with given key already exists.
@@ -147,7 +147,7 @@ The `create` method has multi-create variant `createAll(..)` which creates multi
 Updating records is almost identical to creating records, the difference being that if the record does exist it will be updated instead of created.
 
 ````java
-sfy.update(objectWithAnnotations).now();
+Key key = sfy.update(objectWithAnnotations).now();
 ```
 
 The update process normally only updates bins that were changed. This is achieved by consulting an internal thread-local cache. This cache is however only effective if the record being updated was beforehand loaded through Spikeify in the same thread. e.g. a load-change-update pattern is employed.
@@ -160,7 +160,7 @@ The `update` method has multi-update variants `updateAll(..)` which update multi
 Loading record is performed via the `get(..)` method:
 
 ```java
-sfy.get(class).key(recordKey).now();
+MyEntity myEntity = sfy.get(MyEntity.class).key(recordKey).now();
 ```
 
 The `get` method has multi-get variants `getAll(..)` which get multiple records with one call.
