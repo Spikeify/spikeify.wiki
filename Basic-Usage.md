@@ -4,7 +4,15 @@ Spikeify is a thin wrapper around Aerospike's native client lib, providing a sim
 
 ## Setup
 
-Simply include the `spikeify-xx.jar` lib in your project or add a maven dependency.
+Simply include the `spikeify-xx.jar` lib in your project or add a maven dependency:
+
+```xml
+<dependency>
+    <groupId>com.spikeify</groupId>
+    <artifactId>core</artifactId>
+    <version>0.1-alpha-8</version>
+</dependency>
+````
 
 ## Records
 
