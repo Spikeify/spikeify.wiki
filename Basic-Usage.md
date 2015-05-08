@@ -10,7 +10,7 @@ Simply include the `spikeify-xx.jar` lib in your project or add a maven dependen
 <dependency>
     <groupId>com.spikeify</groupId>
     <artifactId>core</artifactId>
-    <version>0.1-alpha-8</version>
+    <version>check for latest version</version>
 </dependency>
 ````
 
