@@ -118,47 +118,6 @@ Spikeify sfy = SpikeifyService.sfy();
 
 Alternatively you can use `instance("defaultNamespace", port, hostnames)` which always returns a new instance.
 
-### Creating indexes
-
-Fields annotated with @Indexed define the desired index to be created
-
-```java
-public class EntityIndexed {
-
-	@UserKey
-	@Indexed // will be ignored
-	public String key;
-
-	@Generation
-	public Integer generation;
-
-	// specific index name and type
-	@Indexed(name = "index_number", type = IndexType.NUMERIC)
-	public int number;
-
-	// default index type
-	@Indexed
-	public String text;
-
-	@Indexed(collection = IndexCollectionType.LIST)
-	public List<String> list;
-
-	@Indexed(collection = IndexCollectionType.MAPKEYS)
-	public Map<String, String> mapKeys;
-
-	@Indexed(collection = IndexCollectionType.MAPVALUES)
-	public Map<String, String> mapValues;
-
-	@Ignore
-	@Indexed // will be ignored
-	public String ignored;
-```
-
-To trigger index creation just call:
-```java
-SpikefyService.register(EntityIndexed.class);
-```
-
 ### Creating records
 
 The simplest way to create a record by persisting a POJO is to use `create()`  method which returns a command chain:
