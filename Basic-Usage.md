@@ -154,7 +154,10 @@ public class EntityIndexed {
 	public String ignored;
 ```
 
-To trigger index creation one must call `SpikefyService.register(EntityIndexed.class);`.
+To trigger index creation just call:
+```java
+SpikefyService.register(EntityIndexed.class);
+```
 
 ### Creating records
 
@@ -211,5 +214,4 @@ MyEntity myEntity = sfy.get(MyEntity.class).key(recordKey).now();
 ```
 
 The `get` method has multi-get variants `getAll(..)` which get multiple records with one call.
-
 
