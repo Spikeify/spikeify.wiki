@@ -24,20 +24,20 @@ public class EntityIndexed {
 	public Integer generation;
 
 	// specific index name and type
-	@Indexed(name = "index_number", type = IndexType.NUMERIC)
+	@Indexed(name = "index_number")
 	public int number;
 
 	// default index type
 	@Indexed
 	public String text;
 
-	@Indexed(collection = IndexCollectionType.LIST)
+	@Indexed // will set IndexCollectionType.LIST
 	public List<String> list;
 
-	@Indexed(collection = IndexCollectionType.MAPKEYS)
+	@Indexed // will set IndexCollectionType.MAPKEYS
 	public Map<String, String> mapKeys;
 
-	@Indexed(collection = IndexCollectionType.MAPVALUES)
+	@Indexed(collection = IndexCollectionType.MAPVALUES) // overrides MAPKEYS
 	public Map<String, String> mapValues;
 
 	@Ignore
