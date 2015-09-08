@@ -24,11 +24,11 @@ public class EntityIndexed {
 	public Integer generation;
 
 	// specific index name and type
-	@Indexed(name = "index_number")
+	@Indexed(name = "index_number") // will set IndexType.NUMERIC
 	public int number;
 
 	// default index type
-	@Indexed
+	@Indexed // will set IndexType.STRING
 	public String text;
 
 	@Indexed // will set IndexCollectionType.LIST
@@ -67,25 +67,27 @@ After a secondary index is created, you can query on it:
 
 ```java
 ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
-                                    .indexName(indexName)
-                                    .setName(setName)
-                                    .setFilters(Filter.equal(fieldName, searchedValue))
+                                    .filter(fieldName, searchedValue)
                                     .now();
+```
 
 // ResultSet implements Iterable
+```java
 for (MyEntity myEntity : resultSet){
   // do something with myEntity
 }
+```
+
+or retrieve list of entities:
+```java
+   List<MyEntity> list = resultSet.toList();
+```
 
 // if you have a large result set and you do not iterate through it entirely,
 // then it's advisable to close it so that underlying client performs cleanup
+```java
 resultSet.close();
 ```
 
 Alternatively when fields are annotated with @Indexed annotation, index and set name are automatically resolved:
 
-```java
-ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
-                                    .filter(fieldName, searchedValue)
-                                    .now();
-```
