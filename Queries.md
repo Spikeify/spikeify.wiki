@@ -1,17 +1,7 @@
-Aerospike allows you to create secondary indexes and query records on them. Spikeify exposes this functionality via native client methods.
-
+Aerospike allows you to create secondary indexes and query records on them. 
 ### Creating indexes
 
-Indexes can be created via native `createIndex(..)` method:
-
-```java
-// get native client 
-IAerospikeClient client = SpikeifyService.getClient();
-// create index
-client.createIndex(new Policy(), namespace, setName, indexName, binName, IndexType.STRING);
-```
-
-Alternatively fields can be annotated with @Indexed to define the desired index to be created
+Annotate fields with @Indexed annotation
 
 ```java
 public class EntityIndexed {
@@ -48,6 +38,15 @@ public class EntityIndexed {
 To trigger index creation just call:
 ```java
 SpikefyService.register(EntityIndexed.class);
+```
+
+Indexes can also be created via native `createIndex(..)` method:
+
+```java
+// get native client 
+IAerospikeClient client = SpikeifyService.getClient();
+// create index
+client.createIndex(new Policy(), namespace, setName, indexName, binName, IndexType.STRING);
 ```
 
 ### Dropping indexes
