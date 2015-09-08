@@ -71,23 +71,21 @@ ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
                                     .now();
 ```
 
-// ResultSet implements Iterable
+ResultSet implements Iterable
 ```java
 for (MyEntity myEntity : resultSet){
   // do something with myEntity
 }
 ```
 
-or retrieve list of entities:
+Or retrieve list of entities:
 ```java
-   List<MyEntity> list = resultSet.toList();
+List<MyEntity> list = resultSet.toList();
 ```
 
-// if you have a large result set and you do not iterate through it entirely,
-// then it's advisable to close it so that underlying client performs cleanup
+If you have a large result set and you do not iterate through it entirely,
+then it's advisable to close it so that underlying client performs cleanup
 ```java
 resultSet.close();
 ```
-
-Alternatively when fields are annotated with @Indexed annotation, index and set name are automatically resolved:
 
