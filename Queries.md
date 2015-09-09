@@ -18,7 +18,7 @@ public class EntityIndexed {
 	public int number;
 
 	// index name will be automatically set to idx_<setName>_<fieldName>
-        // in this case: idx_EntityIndexed_text
+	// in this case: idx_EntityIndexed_text
 	@Indexed // will set IndexType.STRING
 	public String text;
 
@@ -41,11 +41,11 @@ To trigger index creation just call:
 SpikefyService.register(EntityIndexed.class);
 ```
 
-Index names if not explicitly given are automatically assigned via class and field name: idx\_<simpleClassName>\_<fieldName>
+Index names if not explicitly given are automatically assigned via class and field name: ```idx\<simpleClassName>\<fieldName>```
 
-If @SetName annotation is given on class index is generated as: idx_<setName>_<fieldName>
+If @SetName annotation is given on class index is generated as: ```idx_<setName>_<fieldName>```
 
-**note:** changing indexed class names or field names also changes the underlying index names. So once in production be aware of this. If you have to change field or class name set index name manually on each field!
+> **note:** changing indexed class names or field names also changes the underlying index names. So once in production be aware of this. If you have to change field or class name set index name manually on each field!
  
 
 Indexes can also be created via native `createIndex(..)` method:
@@ -95,4 +95,3 @@ then it's advisable to close it so that underlying client performs cleanup
 ```java
 resultSet.close();
 ```
-
