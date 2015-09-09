@@ -41,7 +41,7 @@ To trigger index creation just call:
 SpikefyService.register(EntityIndexed.class);
 ```
 
-Index names if not explicitly given are automatically assigned via class and field name: idx_<simpleClassName>_<fieldName>
+Index names if not explicitly given are automatically assigned via class and field name: idx\_<simpleClassName>\_<fieldName>
 
 If @SetName annotation is given on class index is generated as: idx_<setName>_<fieldName>
 
