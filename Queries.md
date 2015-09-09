@@ -43,7 +43,7 @@ SpikefyService.register(EntityIndexed.class);
 
 Index names if not explicitly given are automatically assigned via class and field name: ```idx\<simpleClassName>\<fieldName>```
 
-If @SetName annotation is given on class index is generated as: ```idx_<setName>_<fieldName>```
+If ```@SetName``` annotation is given on class type, then index is generated as: ```idx_<setName>_<fieldName>```
 
 > **note:** changing indexed class names or field names also changes the underlying index names. So once in production be aware of this. If you have to change field or class name set index name manually on each field!
  
@@ -76,6 +76,10 @@ After a secondary index is created, you can query on it:
 ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
                                     .filter(fieldName, searchedValue)
                                     .now();
+
+ResultSet<MyEntity> resultSet =  sfy.query(MyEntity.class)
+                                    .filter(fieldName, rangeMin, rangeMax)
+                                    .now();
 ```
 
 ResultSet implements Iterable
@@ -89,6 +93,8 @@ Or retrieve list of entities:
 ```java
 List<MyEntity> list = resultSet.toList();
 ```
+
+> **note** the toList() method automatically closes the result set!
 
 If you have a large result set and you do not iterate through it entirely,
 then it's advisable to close it so that underlying client performs cleanup
