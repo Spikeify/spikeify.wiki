@@ -147,6 +147,49 @@ If your POJO has `@UserKey` annotation present on a fields, as shown in example 
 Key key = sfy.create(objectWithAnnotations).now();
 ```
 
+#### Autogenerating user keys
+If desired the `@UserKey` annotation can provide an auto-generated `String` or `Long` key.
+
+````java
+public class MyEntity {
+
+	// optional user key, must be Long or String
+	@UserKey(generated = true)  
+	public Long userId; 
+        ...
+``` 
+
+By default a 10 char/digit key will be generated when:
+````java
+sfy.create(autoEntity).now();
+``` 
+
+If a special key generator should be used one can implement `UserKeyGenerator` and provide it in `@UserKey` annotation.
+
+````java
+public class MyEntity {
+
+	// optional user key, must be Long or String
+	@UserKey(generated = true, generator = MyKeyGenerator.class, length = 20)  
+	public Long userId; 
+        ...
+
+public class DummyKeyGenerator implements UserKeyGenerator {
+
+	@Override
+	public String generateString(int length) {
+                // length is 20 as given in annotation
+		return generatedKey;
+	}
+
+	@Override
+	public long generateLong(int length) {
+
+		return generetedLongKey;
+	}
+}
+``` 
+
 NOTE: `create()` will throw an exception if record with given key already exists.
 
 The `create` method has multi-create variant `createAll(..)` which creates multiple records with one call.
@@ -173,4 +216,3 @@ MyEntity myEntity = sfy.get(MyEntity.class).key(recordKey).now();
 ```
 
 The `get` method has multi-get variants `getAll(..)` which get multiple records with one call.
-
