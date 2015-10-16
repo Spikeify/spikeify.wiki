@@ -174,7 +174,7 @@ public class MyEntity {
 	public Long userId; 
         ...
 
-public class DummyKeyGenerator implements UserKeyGenerator {
+public class MyKeyGenerator implements UserKeyGenerator {
 
 	@Override
 	public String generateString(int length) {
