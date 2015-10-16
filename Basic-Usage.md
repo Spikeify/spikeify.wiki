@@ -173,6 +173,7 @@ public class MyEntity {
 	@UserKey(generated = true, generator = MyKeyGenerator.class, length = 20)  
 	public Long userId; 
         ...
+}
 
 public class MyKeyGenerator implements UserKeyGenerator {
 
